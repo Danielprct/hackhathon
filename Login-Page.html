@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial scale = 1.0">
+    <title> Login Page </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+ Hegarty&Family = Montserrat:ital,wght@0,900%display=swap" rel="stylesheet">
+<style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'BBH Sans Bartle', sans-serif;
+      background: linear-gradient(to top, rgb(207, 217, 223) 0%, rgb(226, 235, 240) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background-color: #000000; /* boxBackground */
+      border-radius: 8px; /* borderRadius */
+      padding: 40px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .login-box h1 {
+      margin: 0;
+      color: #EEE7D2; /* titleColor */
+      text-align: center;
+      font-size: 32px; /* titleFont */
+      letter-spacing: -0.03em;
+      line-height: 1em;
+    }
+
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inputs input {
+      padding: 12px 16px;
+      border: none;
+      border-bottom: 1px solid #EEEEEE; /* inputBorderColor */
+      background-color: transparent;
+      outline: none;
+      font-size: 15px; /* inputFont */
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.3em;
+      color: #f6f6f6; /* inputTextColor */
+    }
+
+    .login-button {
+      padding: 14px 24px;
+      background-color: #D946EF; /* loginButtonColor */
+      color: #000000; /* loginButtonTextColor */
+      border: none;
+      border-radius: 20px; /* borderRadius*2.5 */
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1em;
+      transition: opacity 0.2s ease;
+    }
+
+    .login-button:hover {
+      opacity: 0.9;
+    }
+
+    .signup {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.3em;
+    }
+
+    .signup a {
+      color: #0099FF; /* signupLinkColor */
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .signup span {
+      color: #FFFFFF; /* signupTextColor */
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Login</h1>
+    <!-- login input to send to php server-->
+   
+    <div class="inputs">
+      <form action="login.php" method="post">
+            <label>username:</label><br>
+            <input type="text" maxlength = "100" name="username"><br>
+            <label>password:</label><br>
+            <input type="password" maxlength = "100" name="password"><br>
+           
+            <input class="login-button" type="submit" value="log in"><br>
+    </div>  
+   
+    </form>
+
+    <div class="signup">
+      <span>Don't have an account? </span><a href="Sign-Up.html" >Create one</a>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      console.log("Login attempted with:", username, password);
+      alert(`Login attempted with:\nUsername: ${username}\nPassword: ${password}`);
+    }
+
+   
+  </script>
+</body>
+</html>

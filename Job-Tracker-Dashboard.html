@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Tracker Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,900;1,200&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(to top, rgb(207, 217, 223) 0%, rgb(226, 235, 240) 100%);
+      font-family: 'Montserrat', sans-serif;
+      overflow: auto;
+    }
+
+    /* Dark overlay for top */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 66%;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 0;
+    }
+
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 40px;
+      padding: 16px 21px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav a {
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 900;
+      color: rgb(238, 231, 210);
+      font-size: 16px;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    h1 {
+      color: rgb(238, 231, 210);
+      margin: 0 0 40px 0;
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: -0.04em;
+      line-height: 1em;
+    }
+
+    .container {
+      padding: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background-color: #111111;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin: 0 0 24px 0;
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      line-height: 1em;
+      color: #F5F5F5;
+    }
+
+    .application-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .date-label {
+      color: #F5F5F5;
+      opacity: 0.7;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      line-height: 1.3em;
+    }
+
+    .application-card {
+      background-color: #111111;
+      border-bottom: 1px solid #FFFFFF;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .application-info div:first-child {
+      margin-bottom: 4px;
+      color: #F5F5F5;
+    }
+
+    .progress {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 200;
+    }
+
+    .add-button {
+      background-color: #D946EF;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+
+    .add-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .add-button:active {
+      transform: scale(0.9);
+    }
+
+    .resume-section {
+      background-color: #111111;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .resume-drop {
+      border: 2px dashed #F5F5F5;
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      color: #F5F5F5;
+      opacity: 0.7;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      line-height: 1.3em;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="#">Resume</a>
+
+  </nav>
+
+  <div class="container">
+    <h1>Job Tracker Dashboard</h1>
+    
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h2>Active Applications</h2>
+        <button class="add-button" onclick="addApplication()">+</button>
+      </div>
+
+      <div class="application-list" id="applicationList"></div>
+    </div>
+
+    <div class="resume-section">
+      <h2>Add/Edit Resume</h2>
+      <div class="resume-drop">Drop your resume here or click to upload</div>
+    </div>
+  </div>
+
+  <script>
+    const applicationList = document.getElementById("applicationList");
+
+    let applications = [
+      { id: 1, company: "Tech Corp", position: "Frontend Developer", dateAdded: "2024-01-15", progress: "Interview" },
+      { id: 2, company: "Design Studio", position: "UI/UX Designer", dateAdded: "2024-01-15", progress: "Applied" },
+      { id: 3, company: "Startup Inc", position: "Full Stack Developer", dateAdded: "2024-01-10", progress: "Offer" }
+    ];
+
+    const progressColors = {
+      Applied: "rgb(125, 232, 136)",
+      Interview: "rgb(125, 232, 136)",
+      Offer: "rgb(125, 232, 136)",
+      Rejected: "rgb(125, 232, 136)"
+    };
+
+    function groupByDate(apps) {
+      return apps.reduce((acc, app) => {
+        if (!acc[app.dateAdded]) acc[app.dateAdded] = [];
+        acc[app.dateAdded].push(app);
+        return acc;
+      }, {});
+    }
+
+    function renderApplications() {
+      applicationList.innerHTML = "";
+      const grouped = groupByDate(applications);
+      Object.entries(grouped).forEach(([date, apps]) => {
+        const dateLabel = document.createElement("div");
+        dateLabel.className = "date-label";
+        dateLabel.textContent = new Date(date).toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric"});
+        applicationList.appendChild(dateLabel);
+
+        apps.forEach(app => {
+          const card = document.createElement("div");
+          card.className = "application-card";
+
+          const info = document.createElement("div");
+          info.className = "application-info";
+
+          const company = document.createElement("div");
+          company.textContent = app.company;
+          info.appendChild(company);
+
+          const position = document.createElement("div");
+          position.style.opacity = 0.7;
+          position.textContent = app.position;
+          info.appendChild(position);
+
+          const progress = document.createElement("div");
+          progress.className = "progress";
+          progress.style.backgroundColor = progressColors[app.progress];
+          progress.textContent = app.progress;
+
+          card.appendChild(info);
+          card.appendChild(progress);
+
+          applicationList.appendChild(card);
+        });
+      });
+    }
+
+    function addApplication() {
+      const newApp = { id: applications.length + 1, company: "New Company", position: "New Position", dateAdded: new Date().toISOString().split("T")[0], progress: "Applied" };
+      applications.push(newApp);
+      renderApplications();
+    }
+
+    renderApplications();
+  </script>
+</body>
+</html>

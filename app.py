@@ -7,31 +7,24 @@ import os
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)  # Habilitar CORS
+CORS(app)  
 
 app.secret_key = os.getenv("SECRET_KEY")
 
-# 🔑 API de OpenAI desde .env
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-
-# 🔑 API de OpenAI
-
-
-# 🧑 Usuario de ejemplo
 USUARIO = {
     "username": "daniel",
     "password": "1234"
 }
 
-# 🏠 Página principal
+
 @app.route("/")
 def home():
     if "username" not in session:
         return redirect(url_for("login"))
     return render_template("index.html", username=session["username"])
 
-# 🔐 Login
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -46,7 +39,7 @@ def login():
 
     return render_template("login.html")
 
-# 🚪 Logout (versión unificada)
+
 @app.route("/logout", methods=["GET", "POST"])
 def logout():
     session.clear()
@@ -54,7 +47,7 @@ def logout():
 
 
 
-# 🤖 Endpoint de IA
+
 @app.route("/ask", methods=["POST"])
 def ask():
     if "username" not in session:
